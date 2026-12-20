@@ -14,15 +14,20 @@
     <string name="connected">已连接</string>
     <string name="transferring">传输中…</string>
     <string name="transfer_complete">传输完成</string>
-    <string name="hotspot_hint">通过热点或 Wi-Fi Direct 离线传输 — 无需互联网</string>
-    <string name="send_subtitle">通过二维码或 Wi-Fi Direct 发送</string>
-    <string name="receive_subtitle">扫描二维码或搜索附近设备</string>
-    <string name="metadata_subtitle">手动清理照片、语音和视频元数据</string>
-    <string name="settings_subtitle">语言、元数据与选项</string>
+    <string name="hotspot_hint">通过热点或 Wi-Fi Direct 离线传输 — 无需互联网和账号</string>
+    <string name="send_subtitle">通过二维码、网络地址或 Wi-Fi Direct 发送</string>
+    <string name="receive_subtitle">扫描二维码或手动输入服务器地址</string>
+    <string name="metadata_subtitle">从媒体中移除位置和相机信息</string>
+    <string name="settings_subtitle">语言、隐私和传输选项</string>
     <string name="strip_metadata">自动清除元数据（照片、语音和视频）</string>
     <string name="compress_images">发送时压缩照片</string>
     <string name="transfer_pin">传输密码（可选）</string>
-    <string name="transfer_pin_hint">对最大 20MB 的文件使用 AES-256-GCM。请通过安全渠道告知密码，建议 8 位以上。</string>
+    <string name="transfer_pin_hint">用于文件传输的可选密码。
+
+• 小文件：AES‑256‑GCM
+• 大文件：AES‑256‑CTR + HMAC
+• 仅通过安全渠道告知接收方密码
+• 至少 4 个字符；8 个或更多更好</string>
     <string name="device_name">设备名称</string>
     <string name="device_name_hint">例如：小明的手机</string>
     <string name="local_stats">本地统计</string>
@@ -43,9 +48,27 @@
     <string name="download_all">全部下载</string>
     <string name="cancel_download">取消下载</string>
     <string name="permission_needed">未授予所需权限</string>
+    <string name="team_credit">Now 开发团队出品</string>
     <string name="developer_name">马赫迪·塔里里</string>
+    <string name="developer_line">开发者：马赫迪·塔里里</string>
+    <string name="why_title">为什么选择 نقل نو？</string>
+    <string name="why_body">文件传输不该伴随着广告、追踪和杂乱。
+
+نقل نو 是为那些厌倦了拥挤应用的人而做的：
+只需在本地网络移动文件、按需清除元数据、可选密码 — 无账号、无云端。
+
+轻量、透明、免费。</string>
+    <string name="contact_email">给开发者发邮件</string>
     <string name="developer_email">mahditariri@gmail.com</string>
-    <string name="about_body">纳格尔传 — 完全离线文件传输\n\n• 热点与 Wi-Fi Direct\n• 二维码\n• 清除照片、语音和视频元数据\n• 无需账号，无需网络\n\n开发者：马赫迪·塔里里\n邮箱：mahditariri@gmail.com\n\n许可证：MIT</string>
+    <string name="about_body">نقل نو — 离线传输与隐私工具箱
+
+• 热点、Wi‑Fi Direct 和二维码
+• 清除媒体元数据
+• 保险箱、安全笔记、PDF
+• 日历、提醒和日常工具
+• 无账号、无广告、无追踪器
+
+许可证：MIT</string>
     <string name="strip_on">元数据清除：开（可在设置中更改）</string>
     <string name="strip_off">元数据清除：关 — 仅传输</string>
     <string name="qr_hint">接收方请扫描此二维码</string>
@@ -53,14 +76,510 @@
     <string name="wifi_direct_devices">Wi-Fi Direct 设备</string>
     <string name="stats_format">已发送：%1$s\n已接收：%2$s\n传输次数：%3$d</string>
     <string name="language_restart_hint">保存后应用语言</string>
-    <string name="tile_receive">纳格尔传 — 接收</string>
+    <string name="tile_receive">نقل نو — 接收</string>
     <string name="security_notes_title">加密安全说明</string>
-    <string name="security_notes_body">• AES-256-GCM，密钥由 PBKDF2 派生\n• 每个文件独立随机盐与 IV\n• 勿在公开聊天中发送密码\n• 即使有密码，公共 Wi-Fi 仍需谨慎\n• 超过 20MB 的文件不加密传输\n• 清除元数据与加密相互独立，可减少定位痕迹</string>
-    <string name="pin_too_short">密码至少 4 个字符</string>
+    <string name="security_notes_body">نقل نو 不将数据保存在云服务器上。
 
-    <string name="team_credit">Now 开发团队出品</string>
-    <string name="developer_line">开发者：Mahdi Tariri</string>
-    <string name="why_title">为什么选择 نقل نو？</string>
-    <string name="why_body">传文件不该伴随着广告和追踪。\n\nنقل نو 专注本地传输、可选清除元数据与加密，无云、无广告。</string>
-    <string name="contact_email">给开发者发邮件</string>
+• 小文件：AES‑256‑GCM（带完整性验证）
+• 大文件：AES‑256‑CTR + HMAC‑SHA256
+• 密钥派生：PBKDF2，200,000 轮
+• 每个文件有独立的随机 salt 和 IV
+• 保险箱 PIN 以哈希形式存储，而非明文
+• 清除元数据与加密相互独立，可减少 GPS 追踪
+• 不要在公开聊天中发送 PIN</string>
+    <string name="pin_too_short">密码至少 4 个字符</string>
+    <string name="tools">工具箱</string>
+    <string name="tools_title">工具箱（多功能）</string>
+    <string name="tools_transfer">传输</string>
+    <string name="tools_clean">清理</string>
+    <string name="tools_security">安全</string>
+    <string name="tools_qr">二维码</string>
+    <string name="tool_meta_batch">清除元数据（单个/批量）</string>
+    <string name="tool_pdf">从照片创建 PDF</string>
+    <string name="tool_lock">锁定/加密本地文件</string>
+    <string name="tool_notes">本地安全笔记</string>
+    <string name="tool_qr">创建和扫描文本/链接二维码</string>
+    <string name="guide_title">连接和安装指南</string>
+    <string name="history">历史记录</string>
+    <string name="copy_address">复制地址</string>
+    <string name="save_qr">保存二维码</string>
+    <string name="no_address">没有地址</string>
+    <string name="address_copied">地址已复制</string>
+    <string name="pick_file_first">请先选择文件</string>
+    <string name="processing">处理中…</string>
+    <string name="error_prefix">错误：%1$s</string>
+    <string name="no_space">设备空间不足</string>
+    <string name="pdf_title">从照片创建 PDF</string>
+    <string name="pdf_hint">选择多张照片；PDF 使用 Android 内置引擎生成。</string>
+    <string name="pdf_pick">选择照片</string>
+    <string name="pdf_make">创建 PDF</string>
+    <string name="pdf_none">未选择照片</string>
+    <string name="pdf_count">%1$d 张照片</string>
+    <string name="pdf_done">PDF 已准备好</string>
+    <string name="file_lock_title">文件锁</string>
+    <string name="file_lock_hint">用本地 PIN 加密文件。仅保留在手机上。</string>
+    <string name="encrypt_save">加密并保存</string>
+    <string name="decrypt">解密</string>
+    <string name="pick_file">选择文件</string>
+    <string name="no_file_selected">未选择文件</string>
+    <string name="notes_title">安全笔记</string>
+    <string name="notes_hint">文本用 PIN 加密保存在手机上（无云端）。</string>
+    <string name="notes_save">加密保存</string>
+    <string name="notes_load">加载</string>
+    <string name="qr_tools_title">二维码工具</string>
+    <string name="qr_text_hint">文本或链接</string>
+    <string name="qr_make">创建二维码</string>
+    <string name="qr_scan">扫描二维码</string>
+    <string name="default_download_folder">默认：应用文件夹</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_start">进入应用</string>
+    <string name="onboarding_title_1">欢迎使用 نقل نو</string>
+    <string name="onboarding_body_1">无需互联网、账号或云服务器，在手机之间传输文件。</string>
+    <string name="onboarding_title_2">3 步连接</string>
+    <string name="onboarding_body_2">1) 发送方打开热点\n2) 接收方连接到同一热点\n3) 扫描二维码或输入地址</string>
+    <string name="onboarding_title_3">隐私</string>
+    <string name="onboarding_body_3">可以清除照片和视频的元数据，也可以为文件设置密码。</string>
+    <string name="onboarding_title_4">大文件</string>
+    <string name="onboarding_body_4">对于大文件，请关闭 PIN、使用热点，并在接收方留出足够空间。</string>
+    <string name="onboarding_title_5">准备开始</string>
+    <string name="onboarding_body_5">从主页点击“发送”或“接收”。指南始终可用。</string>
+    <string name="notification_channel">نقل نو</string>
+    <string name="notification_stop">停止</string>
+    <string name="server_running">服务器运行中</string>
+
+    <string name="planner_title">日历和计划</string>
+    <string name="pick_date">选择日期</string>
+    <string name="add_event">添加事件</string>
+    <string name="edit_event">编辑事件</string>
+    <string name="event_title">标题</string>
+    <string name="event_note">描述</string>
+    <string name="event_time">时间</string>
+    <string name="enable_alarm">提醒/闹钟</string>
+    <string name="alarm_set">闹钟已设置</string>
+    <string name="delete_confirm">删除？</string>
+    <string name="notes_list_title">笔记</string>
+    <string name="add_note">新建笔记</string>
+    <string name="edit_note">编辑笔记</string>
+    <string name="note_title">笔记标题</string>
+    <string name="note_body">正文</string>
+    <string name="weather_title">天气</string>
+    <string name="weather_hint">此部分需要互联网（Open-Meteo，无需 API 密钥）。</string>
+    <string name="weather_city">城市名称</string>
+    <string name="weather_fetch">获取天气</string>
+    <string name="weather_not_found">未找到城市</string>
+    <string name="weather_error">错误：%1$s</string>
+    <string name="reminders_channel">نقل نو 提醒</string>
+    <string name="tools_life">日常生活</string>
+    <string name="tool_planner">日历、计划和闹钟</string>
+    <string name="tool_notes_list">笔记</string>
+    <string name="tool_weather">天气</string>
+
+    <string name="storage_title">存储管理</string>
+    <string name="storage_refresh">刷新状态</string>
+    <string name="storage_clear_cache">清除应用缓存</string>
+    <string name="storage_clear_temp">清除传输临时文件</string>
+    <string name="storage_free">可用空间：%1$s / %2$s</string>
+    <string name="storage_cache">应用缓存：%1$s</string>
+    <string name="storage_temp">传输临时文件：%1$s</string>
+    <string name="storage_hint">清除缓存和临时文件可释放存储空间。您的照片和个人文档不会被删除。</string>
+    <string name="storage_done">已完成</string>
+    <string name="safebox_title">安全保险箱</string>
+    <string name="safebox_hint">文件用 PIN 在手机上加密。
+PIN 以哈希形式存储。如果忘记，无法恢复。</string>
+    <string name="safebox_unlock">用 PIN 解锁</string>
+    <string name="safebox_add">添加文件到保险箱</string>
+    <string name="safebox_need_pin">请先用 PIN 解锁</string>
+    <string name="safebox_pin_set">PIN 已保存</string>
+    <string name="safebox_wrong">PIN 错误</string>
+    <string name="safebox_locked">已锁定 — 请输入 PIN</string>
+    <string name="music_title">音乐播放</string>
+    <string name="music_hint">选择一个音频文件</string>
+    <string name="music_pick">选择歌曲</string>
+    <string name="music_play">播放</string>
+    <string name="music_pause">暂停</string>
+    <string name="music_stop">停止</string>
+    <string name="video_title">视频播放</string>
+    <string name="video_pick">选择视频</string>
+    <string name="preview_title">文件预览</string>
+    <string name="preview_pick">选择文件</string>
+    <string name="preview_hint">在此查看文本、图片和 PDF。Word 和 Excel 文件用系统应用打开。</string>
+    <string name="preview_pdf_pages">PDF — %1$d 页（预览第一页）</string>
+    <string name="preview_external">已用外部应用打开</string>
+    <string name="preview_unsupported">此文件类型无内置支持</string>
+    <string name="downloader_title">从链接下载</string>
+    <string name="downloader_hint">仅限直接媒体文件链接（mp4/jpg/…）。Instagram/WhatsApp 页面链接通常无效，除非是直接输出。</string>
+    <string name="downloader_url">直接地址</string>
+    <string name="downloader_go">下载</string>
+    <string name="downloader_bad_url">请输入有效的 http/https 地址</string>
+    <string name="downloader_saved">已保存：
+%1$s</string>
+    <string name="tools_media">媒体和文件</string>
+    <string name="tool_storage">存储管理</string>
+    <string name="tool_safebox">安全保险箱</string>
+    <string name="tool_music">音乐播放器</string>
+    <string name="tool_video">视频播放器</string>
+    <string name="tool_preview">文件预览</string>
+    <string name="tool_downloader">从直接链接下载</string>
+
+    <string name="pin_strength_weak">弱密码 — 至少 8 个字符，包含字母和数字</string>
+    <string name="pin_strength_fair">中等密码 — 最好添加符号</string>
+    <string name="pin_strength_good">好密码</string>
+    <string name="avatar_saved">图片已保存</string>
+    <string name="download_folder_default">默认：应用文件夹</string>
+
+    <string name="share_clipboard">将剪贴板文本添加到传输</string>
+    <string name="clipboard_empty">剪贴板为空</string>
+    <string name="clipboard_ready">文本已准备好发送</string>
+    <string name="pairing_code_hint">6 位代码</string>
+    <string name="connect_with_code">用代码连接</string>
+    <string name="guest_mode_10min">10 分钟访客模式</string>
+    <string name="guest_mode_on">访客模式已激活 10 分钟</string>
+    <string name="scanning_lan">正在搜索局域网…</string>
+    <string name="no_peers">未找到设备 — 发送方需启动服务器</string>
+    <string name="peers_found">找到 %1$d 台设备</string>
+    <string name="looking_for_code">正在查找代码…</string>
+    <string name="code_not_found">未找到代码 — 是否在同一 Wi-Fi/热点？</string>
+    <string name="meta_report_title">隐私报告</string>
+    <string name="meta_report_body">元数据清除：%1$s\n传输密码：%2$s\n连接代码：%3$s</string>
+
+    <string name="tool_remote_pc">远程控制 PC</string>
+    <string name="remote_pc_title">远程控制 Windows</string>
+    <string name="remote_pc_hint">先在电脑上运行 pc-agent 文件（Windows 7 到 11）。手机和 PC 需在同一网络。</string>
+    <string name="remote_pc_host">PC 地址，例如 192.168.1.5:8765</string>
+    <string name="remote_pc_connect">连接并显示屏幕</string>
+    <string name="remote_pc_stop">断开</string>
+    <string name="remote_pc_connecting">正在连接…</string>
+    <string name="remote_pc_connected">已连接到 %1$s — 屏幕 %2$d×%3$d — 触摸 = 鼠标</string>
+    <string name="remote_pc_error">错误：%1$s</string>
+    <string name="remote_pc_type">在 PC 上输入</string>
+    <string name="multi_peer_hint">多个人可以同时从同一服务器下载（并行 HTTP）。</string>
+    <string name="udp_send_title">UDP 发送</string>
+    <string name="udp_recv_title">UDP 接收</string>
+    <string name="udp_hint">使用 NAGU 协议在局域网快速传输（分片 + ACK）。接收方需点击“监听”。</string>
+    <string name="udp_target_ip">接收方 IP（例如 192.168.43.1）</string>
+    <string name="udp_send_go">用 UDP 发送</string>
+    <string name="udp_need_ip_file">请指定 IP 和文件</string>
+    <string name="udp_file_picked">文件已选择</string>
+    <string name="udp_send_done">UDP 发送完成</string>
+    <string name="udp_error">UDP 错误：%1$s</string>
+    <string name="udp_recv_hint">正在端口 %1$d 监听。发送方输入此手机的 IP。</string>
+    <string name="udp_listen">开始/停止监听</string>
+    <string name="udp_idle">就绪 — 未监听</string>
+    <string name="udp_listening">正在端口 %1$d 监听…</string>
+    <string name="udp_saved">已保存：
+%1$s</string>
+    <string name="pick_files_short">选择文件</string>
+    <string name="tool_udp_send">UDP 文件发送</string>
+    <string name="tool_udp_recv">UDP 文件接收</string>
+
+    <string name="camera_permission_needed">扫描二维码需要相机权限</string>
+    <string name="qr_scan_prompt">将 نقل نو 二维码放入框内</string>
+    <string name="qr_naghl_detected">نقل نو 地址：%1$s</string>
+    <string name="qr_enter_text">输入文本</string>
+    <string name="qr_created">二维码已创建</string>
+
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="ok">确认</string>
+    <string name="cancel">取消</string>
+    <string name="stopped">已停止</string>
+    <string name="enter_address_or_qr">输入地址或扫描二维码</string>
+    <string name="invalid_qr">不是有效的 نقل نو 二维码</string>
+    <string name="qr_empty">未读取到代码</string>
+    <string name="list_files_first">请先获取文件列表</string>
+    <string name="saved_ok">已保存</string>
+    <string name="toast_no_files_in_folder">文件夹中没有文件</string>
+    <string name="toast_zipping">正在压缩…</string>
+    <string name="toast_zip_ready">ZIP 已准备好</string>
+    <string name="toast_zip_fail">创建 ZIP 失败</string>
+    <string name="toast_files_from_folder">来自文件夹的 %1$d 个文件</string>
+    <string name="toast_files_selected">已选择 %1$d 个文件</string>
+    <string name="toast_no_address">没有地址</string>
+    <string name="toast_copied">已复制：%1$s</string>
+    <string name="toast_shared_received">从分享接收到 %1$d 个文件</string>
+    <string name="toast_pick_files_first">请先选择文件</string>
+    <string name="toast_wifi_direct_creating">正在创建 Wi-Fi Direct 组…</string>
+    <string name="toast_server_started">服务器已启动</string>
+    <string name="toast_error">错误：%1$s</string>
+    <string name="toast_qr_not_ready">二维码未准备好</string>
+    <string name="toast_qr_saved">二维码已保存到图库</string>
+    <string name="toast_save_fail">保存失败：%1$s</string>
+    <string name="toast_files_count">%1$d 个文件</string>
+    <string name="status_server_running_hotspot">热点已开启 — 接收方连接到此热点并扫描二维码</string>
+    <string name="status_server_running_lan">服务器运行中 — 将另一台设备连接到同一网络</string>
+    <string name="label_address_qr">地址：http://%1$s
+（或扫描二维码）</string>
+    <string name="toast_ip_not_found">未找到 IP。请开启热点或启用 Wi-Fi Direct。</string>
+    <string name="toast_large_file_hint">大小约 %.1f GB — 请关闭 PIN 并使用热点</string>
+    <string name="tool_speed">局域网速度测试</string>
+    <string name="speed_hint">输入 نقل نو 服务器地址（例如 192.168.43.1:8080）。两台设备需在同一网络。</string>
+    <string name="speed_run">开始测试</string>
+    <string name="speed_running">正在测量…</string>
+    <string name="speed_latency">平均延迟：%1$d ms（最小 %2$d ms）</string>
+    <string name="speed_throughput">样本吞吐量：%1$s（样本大小 %2$d 字节）</string>
+    <string name="speed_note">此测试较轻量；实际文件速度通常更高。</string>
+    <string name="status_complete">已完成</string>
+    <string name="clients_connected">活动客户端：%1$d</string>
+    <string name="file_manager_title">文件管理</string>
+    <string name="file_manager_hint">分类媒体和设备文件</string>
+    <string name="file_manager_count">%1$d 项</string>
+    <string name="fm_images">照片</string>
+    <string name="fm_video">视频</string>
+    <string name="fm_audio">音乐</string>
+    <string name="fm_apk">应用（APK）</string>
+    <string name="fm_docs">文档</string>
+    <string name="fm_downloads">下载</string>
+    <string name="share">分享</string>
+    <string name="dup_title">删除重复照片</string>
+    <string name="dup_hint">找到大小相同且指纹相同的照片。每组保留第一个文件。</string>
+    <string name="dup_scan">扫描重复</string>
+    <string name="dup_delete_extras">删除多余副本</string>
+    <string name="dup_scanning">正在扫描…</string>
+    <string name="dup_result">%1$d 组 · %2$d 个多余文件</string>
+    <string name="dup_group">%1$d 个文件 · %2$s</string>
+    <string name="dup_deleted">已删除 %1$d 个文件</string>
+    <string name="compress_title">视频压缩</string>
+    <string name="compress_hint">使用 FFmpeg（H.264）。CRF 越高 = 体积越小、质量越低。</string>
+    <string name="compress_pick">选择视频</string>
+    <string name="compress_quality">质量（CRF 18–36）</string>
+    <string name="compress_run">开始压缩</string>
+    <string name="compress_running">正在压缩…</string>
+    <string name="compress_done">完成：%1$s — %2$s</string>
+    <string name="compress_fail">压缩失败（FFmpeg）</string>
+    <string name="pdf_to_images_done">%1$d 页已转换为图片</string>
+    <string name="music_pick_hint">选择多个音频文件（播放列表）</string>
+    <string name="music_eq">简单均衡器</string>
+    <string name="video_pick_hint">选择多个视频连续播放</string>
+    <string name="tool_file_manager">文件管理</string>
+    <string name="tool_duplicates">重复照片</string>
+    <string name="tool_compress">视频压缩</string>
+    <string name="download_paused">下载已暂停 — 保留不完整文件</string>
+    <string name="download_resume">继续下载</string>
+    <string name="download_interrupted">中断：%1$s — 可以继续</string>
+    <string name="download_can_resume">连接中断。文件未损坏；点击“继续下载”</string>
+    <string name="radar_title">附近（雷达）</string>
+    <string name="radar_hint">同一网络中的 نقل نو 设备会自动发现。点击项目连接。</string>
+    <string name="radar_scanning">正在搜索附近…</string>
+    <string name="radar_found">找到 %1$d 台设备</string>
+    <string name="radar_rescan">重新搜索</string>
+    <string name="pdf_to_word_title">PDF 转 Word</string>
+    <string name="pdf_to_word_hint">PDF 的每一页作为图片保存到 .doc 文件（兼容 Word）。</string>
+    <string name="pdf_to_word_pick">选择 PDF</string>
+    <string name="pdf_to_word_running">正在转换…</string>
+    <string name="pdf_to_word_done">已保存：
+%1$s</string>
+    <string name="tool_radar">附近雷达</string>
+    <string name="tool_pdf_word">PDF 转 Word</string>
+    <string name="pdf_to_word_ocr_hint">页面文本通过设备上的 OCR 读取，生成可编辑 Word 文件（.doc）+ 纯文本（.txt）。英文准确度最高；波斯语/阿拉伯语可能不完整。</string>
+    <string name="pdf_to_word_page_progress">第 %1$d 页，共 %2$d 页 — OCR…</string>
+    <string name="pdf_to_word_empty_page">[第 %1$d 页：未识别到文本]</string>
+    <string name="pdf_to_word_page_header">第 %1$d 页</string>
+    <string name="pdf_to_word_ocr_done">OCR 完成
+页数：%1$d · 字符：%2$d
+Word：
+%3$s
+文本：
+%4$s</string>
+    <string name="fm_search">按名称或路径搜索…</string>
+    <string name="storage_clear_strip">清除元数据/临时缓存</string>
+    <string name="storage_cleared_n">已删除 %1$d 个文件</string>
+    <string name="pdf_to_word_ocr_hint_v2">波斯语和阿拉伯语使用 Tesseract 引擎（fas/ara）。首次使用时会下载语言模型（需要互联网）。输出：可编辑 Word 文件 + 纯文本。</string>
+    <string name="pdf_ocr_lang">文档语言</string>
+    <string name="pdf_lang_fa">波斯语</string>
+    <string name="pdf_lang_ar">阿拉伯语</string>
+    <string name="pdf_lang_fa_ar">波斯语+阿拉伯语</string>
+    <string name="pdf_lang_en">英语</string>
+    <string name="pdf_lang_all">全部</string>
+    <string name="pdf_ocr_preparing">正在准备 OCR 模型…</string>
+    <string name="pdf_ocr_model_fail">模型下载失败：%1$s</string>
+    <string name="pdf_ocr_need_net">首次使用需要互联网下载波斯语/阿拉伯语模型</string>
+    <string name="translate_title">翻译（Google Translate）</string>
+    <string name="translate_hint">输入文本或文件；翻译来自 Google Translate 服务（需要互联网）。</string>
+    <string name="translate_source">源文本</string>
+    <string name="translate_source_hint">在此输入或从文件/剪贴板…</string>
+    <string name="translate_result">翻译</string>
+    <string name="translate_result_hint">结果将显示在此处</string>
+    <string name="translate_run">翻译</string>
+    <string name="translate_from_file">从文件</string>
+    <string name="translate_clear">清除</string>
+    <string name="translate_paste">粘贴</string>
+    <string name="translate_copy">复制翻译</string>
+    <string name="translate_empty">没有文本</string>
+    <string name="translate_working">正在发送到 Google Translate…</string>
+    <string name="translate_done">翻译已准备好</string>
+    <string name="translate_detected">检测到的语言：%1$s</string>
+    <string name="translate_error">错误：%1$s</string>
+    <string name="translate_same_lang">源语言和目标语言相同</string>
+    <string name="translate_swap_auto">要交换，请将源语言从“自动”中移出</string>
+    <string name="translate_file_empty">文本文件为空或不可读</string>
+    <string name="translate_file_loaded">文件已加载（%1$d 个字符）</string>
+    <string name="translate_clip_empty">剪贴板为空</string>
+    <string name="translate_copied">已复制</string>
+    <string name="tr_lang_auto">自动检测</string>
+    <string name="tr_lang_fa">波斯语</string>
+    <string name="tr_lang_ar">阿拉伯语</string>
+    <string name="tr_lang_en">英语</string>
+    <string name="tr_lang_zh">中文</string>
+    <string name="tr_lang_tr">土耳其语</string>
+    <string name="tr_lang_de">德语</string>
+    <string name="tr_lang_fr">法语</string>
+    <string name="tr_lang_es">西班牙语</string>
+    <string name="tr_lang_ru">俄语</string>
+    <string name="tr_lang_hi">印地语</string>
+    <string name="tr_lang_ur">乌尔都语</string>
+    <string name="tool_translate">Google 翻译</string>
+    <string name="translate_save">保存到文件</string>
+    <string name="translate_share">分享</string>
+    <string name="translate_saved">已保存：
+%1$s</string>
+    <string name="translate_no_net">互联网不可用</string>
+    <string name="translate_timeout">连接超时 — 请重试</string>
+    <string name="folder_pick_title">文件夹：%1$d 个文件</string>
+    <string name="folder_pick_message">分开发送还是一个 ZIP 文件？</string>
+    <string name="folder_pick_zip">一个 ZIP</string>
+    <string name="folder_pick_separate">分开</string>
+    <string name="notif_transfer_body">%1$s · 代码 %2$s</string>
+    <string name="notif_transfer_big">服务器运行中
+地址：%1$s
+配对代码：%2$s
+接收方可用二维码或代码连接。</string>
+    <string name="history_clear">清除历史</string>
+    <string name="history_cleared">历史已清除</string>
+    <string name="history_empty">尚未记录传输</string>
+    <string name="history_received">接收</string>
+    <string name="history_sent">发送</string>
+    <string name="pdf_no_images">未选择照片</string>
+    <string name="pdf_images_count">%1$d 张照片</string>
+    <string name="pdf_building">正在创建 PDF…</string>
+    <string name="pdf_saved">已保存：
+%1$s</string>
+    <string name="pdf_ready">PDF 已准备好</string>
+    <string name="udp_progress">%1$d%% · %2$d KB</string>
+    <string name="udp_peer_ip">接收方 IP</string>
+    <string name="udp_pick_file">选择文件</string>
+    <string name="udp_send">UDP 发送</string>
+    <string name="privacy_body"><![CDATA[隐私政策 — نقل نو
+
+1. 无用户账号
+使用无需注册。
+
+2. 主传输无云服务器
+文件仅在您的设备与接收方之间通过本地网络移动。
+
+3. 权限
+相机（二维码）、存储/媒体、Wi-Fi Direct 邻近、服务器状态通知、互联网仅用于翻译和天气。
+
+4. 元数据
+如启用，将在设备上移除，不会发送到服务器。
+
+5. 统计和历史
+仅保存在手机上，可清除。
+
+6. 可选加密
+使用传输 PIN，内容在设备上用 AES 加密。
+
+开发者：马赫迪·塔里里 — mahditariri@gmail.com]]></string>
+    <string name="badge_offline">离线</string>
+    <string name="status_connecting">正在连接…</string>
+    <string name="status_searching_peers">正在搜索附近设备…</string>
+    <string name="status_qr_ok">二维码已验证%1$s — 正在连接…</string>
+    <string name="status_connect_to">正在连接到 %1$s…</string>
+    <string name="toast_pick_file_first">请先选择文件</string>
+    <string name="toast_pin_min4">PIN 至少 4 个字符</string>
+    <string name="status_processing">处理中…</string>
+    <string name="status_done">完成</string>
+    <string name="meta_selected_count">已选择 %1$d 个文件</string>
+    <string name="meta_processing_count">正在处理 %1$d 个文件…</string>
+    <string name="log_viewer_title">系统日志</string>
+    <string name="log_file_enable">保存到文件</string>
+    <string name="log_refresh">刷新</string>
+    <string name="log_clear">清除</string>
+    <string name="log_copy">复制</string>
+    <string name="log_share">分享</string>
+    <string name="log_copied">日志已复制</string>
+    <string name="log_empty">尚未记录日志</string>
+    <string name="tool_logs">日志和调试</string>
+    <string name="translate_progress">翻译第 %1$d 部分，共 %2$d…</string>
+    <string name="radar_enter_code">发送方 6 位代码</string>
+    <string name="radar_connect_code">用代码连接</string>
+    <string name="radar_code_short">请输入完整代码</string>
+    <string name="radar_code_not_found">未找到此代码的设备 — 双方需在同一 Wi-Fi/热点</string>
+    <string name="radar_connecting">正在连接到 %1$s…</string>
+    <string name="download_batch_progress">进度 %1$d/%2$d（成功 %3$d）</string>
+    <string name="download_batch_done">完成 — %1$d 个，共 %2$d 个文件</string>
+    <string name="wifi_hint_title">同一网络</string>
+    <string name="wifi_hint_body">离线传输需要两台手机连接同一 Wi-Fi，或一台开热点另一台连接。不需要移动互联网。</string>
+    <string name="send_speed_line">发送：%1$s  ·  平均 %2$s  ·  总计 %3$s</string>
+    <string name="confirm_peer_title">确认接收</string>
+    <string name="confirm_peer_body">从此发送方下载？
+
+%1$s
+文件：%2$s</string>
+    <string name="confirm_peer_yes">下载</string>
+    <string name="widget_quick_send">نقل نو — 发送/接收</string>
+    <string name="guest_mode">访客模式（仅接收）</string>
+    <string name="session_pin_only">PIN 仅在会话内存中</string>
+    <string name="confirm_peer_pref">下载前确认</string>
+    <string name="meta_report">元数据已清除，准备发送</string>
+    <string name="queue_long_press_remove">长按删除</string>
+    <string name="queue_removed">已从队列移除</string>
+    <string name="queue_summary">传输队列：%1$d 个文件</string>
+    <string name="pin_aes_hint"> · AES 加密已启用</string>
+    <string name="path_hotspot">路径：热点</string>
+    <string name="path_hotspot_pc">路径：电脑热点</string>
+    <string name="path_wifi">路径：共享 Wi-Fi</string>
+    <string name="status_wifi_direct_active">Wi-Fi Direct 已激活 — 接收方连接并扫描二维码</string>
+    <string name="home_radar_chip">雷达</string>
+    <string name="wifi_sec_public">网络类似公共网络 — 务必启用连接代码和 PIN</string>
+    <string name="wifi_sec_hotspot">检测到私有热点</string>
+    <string name="wifi_sec_advice">为安全起见，请启用 6 位代码和传输 PIN</string>
+    <string name="integrity_title">完整性链</string>
+    <string name="integrity_verify">验证链</string>
+    <string name="integrity_ok">链有效</string>
+    <string name="integrity_empty">尚未记录条目</string>
+    <string name="integrity_intro">基于 SHA-256 的本地日志（类似哈希链概念 — 非分布式区块链）</string>
+    <string name="tool_integrity">文件完整性</string>
+    <string name="chat_title">双人聊天</string>
+    <string name="chat_hint">在同一 Wi-Fi/热点：一方作为主机，另一方输入 IP。</string>
+    <string name="chat_host_hint">主机地址（例如 192.168.43.1:8080）</string>
+    <string name="chat_host">作为主机</string>
+    <string name="chat_join">访客连接</string>
+    <string name="chat_send">发送消息</string>
+    <string name="chat_message_hint">消息…</string>
+    <string name="chat_waiting">就绪 — 选择主机或连接
+</string>
+    <string name="chat_host_ready">主机已激活：%1$s · 代码：%2$s
+</string>
+    <string name="chat_joined">已连接到 %1$s
+</string>
+    <string name="chat_me">我</string>
+    <string name="tool_chat">离线聊天</string>
+    <string name="chat_code_hint">主机 6 位代码（如需要）</string>
+    <string name="chat_subtitle_home">在 Wi-Fi 上的双人离线对话</string>
+    <string name="chat_status_idle">断开 — 作为主机或连接</string>
+    <string name="chat_status_connected">已连接 · %1$s</string>
+    <string name="team_email">newdevelopmentir@gmail.com</string>
+    <string name="about_contact_block">Now 开发团队
+newdevelopmentir@gmail.com
+
+开发者：马赫迪·塔里里
+mahditariri@gmail.com</string>
+    <string name="chat_hint_advanced">文本、图片、语音、音乐和任何文件 — 长按消息：复制/编辑/下载</string>
+    <string name="chat_copy">复制</string>
+    <string name="chat_edit">编辑</string>
+    <string name="chat_download">下载文件</string>
+    <string name="chat_copied">已复制</string>
+    <string name="chat_edited">已编辑</string>
+    <string name="chat_save_edit">保存编辑</string>
+    <string name="chat_sending_file">正在发送文件…</string>
+    <string name="chat_file_sent">文件已发送</string>
+    <string name="chat_file_too_big">附件最大约 4 MB</string>
+    <string name="conn_testing">正在测试连接…</string>
+    <string name="conn_ok">连接成功 · %1$d ms · %2$s</string>
+    <string name="conn_ok_short">连接成功</string>
+    <string name="conn_fail">连接失败：%1$s</string>
+    <string name="toast_enter_address">请输入服务器地址</string>
+    <string name="home_stats">传输：%1$d · 大小：%2$s</string>
+    <string name="settings_advanced_hint">长按进入高级设置</string>
 </resources>
