@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="naghlnow_prefs.xml"/>
+        <exclude domain="sharedpref" path="naghl_secure.xml"/>
+        <exclude domain="file" path="safebox/"/>
+        <exclude domain="file" path="logs/"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="naghlnow_prefs.xml"/>
+        <exclude domain="sharedpref" path="naghl_secure.xml"/>
+        <exclude domain="file" path="safebox/"/>
+    </device-transfer>
+</data-extraction-rules>
