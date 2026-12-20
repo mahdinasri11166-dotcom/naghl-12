@@ -1,0 +1,4 @@
+storeFile=app/keystore/your-release.jks
+storePassword=CHANGE_ME
+keyAlias=your_alias
+keyPassword=CHANGE_ME
