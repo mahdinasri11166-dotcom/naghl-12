@@ -28,8 +28,8 @@ import com.offlineshare.utils.QrPayload
 import com.offlineshare.utils.IntegrityChain
 import com.offlineshare.utils.Prefs
 import kotlinx.coroutines.Dispatchers
-import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -295,11 +295,13 @@ class ReceiveActivity : BaseActivity(), WifiDirectHelper.Listener {
             var done = 0
             for (group in batch) {
                 if (cancelRequested || !isActive) break
-                val results = group.map { f ->
-                    kotlinx.coroutines.async(Dispatchers.IO) {
-                        runDownload(address, f.name, false)
-                    }
-                }.map { it.await() }
+                val results = coroutineScope {
+                    group.map { f ->
+                        async(Dispatchers.IO) {
+                            runDownload(address, f.name, false)
+                        }
+                    }.awaitAll()
+                }
                 ok += results.count { it }
                 done += group.size
                 binding.tvStatus.text = getString(R.string.download_batch_progress, done, files.size, ok)
