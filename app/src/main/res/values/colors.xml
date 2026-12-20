@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- پایه -->
     <color name="primary">#0D47A1</color>
     <color name="primary_dark">#062E6F</color>
     <color name="primary_container">#D6E4FF</color>
@@ -15,4 +16,13 @@
     <color name="hero_start">#0A1628</color>
     <color name="hero_mid">#0D4A7A</color>
     <color name="hero_end">#00B8D4</color>
+
+    <color name="primary_light">#1565C0</color>
+    <color name="accent_soft">#00897B</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="card_send">#E3F2FD</color>
+    <color name="card_receive">#E0F2F1</color>
+    <color name="card_meta">#FFF3E0</color>
+    <color name="card_settings">#F3E5F5</color>
 </resources>
