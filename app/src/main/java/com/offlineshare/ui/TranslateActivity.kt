@@ -345,7 +345,9 @@ class TranslateActivity : BaseActivity() {
                 tvStatus.text = ""
                 throw e
             } catch (e: Exception) {
-                val root = generateSequence(e) { it.cause }.mapNotNull { it.message }.firstOrNull()
+                val root = generateSequence<Throwable>(e) { it.cause as? Throwable }
+                    .mapNotNull { it.message }
+                    .firstOrNull()
                 val msg = when {
                     root == "no_internet" || e.message == "no_internet" -> getString(R.string.translate_no_net)
                     root == "timeout" || e.message == "timeout" -> getString(R.string.translate_timeout)
