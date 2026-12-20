@@ -29,11 +29,13 @@ import com.offlineshare.utils.IntegrityChain
 import com.offlineshare.utils.Prefs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.coroutineContext
 import java.io.File
 
 class ReceiveActivity : BaseActivity(), WifiDirectHelper.Listener {
@@ -288,15 +290,15 @@ class ReceiveActivity : BaseActivity(), WifiDirectHelper.Listener {
         downloadJob?.cancel()
         cancelRequested = false
         downloadJob = lifecycleScope.launch {
-            val files = remoteFiles.toList()
+            val files: List<FileClient.RemoteFile> = remoteFiles.toList()
             var ok = 0
             // ShareIt-like: up to 2 parallel downloads
             val batch = files.chunked(2)
             var done = 0
             for (group in batch) {
                 if (cancelRequested || !isActive) break
-                val results = coroutineScope {
-                    group.map { f ->
+                val results: List<Boolean> = coroutineScope {
+                    group.map { f: FileClient.RemoteFile ->
                         async(Dispatchers.IO) {
                             runDownload(address, f.name, false)
                         }
@@ -325,7 +327,7 @@ class ReceiveActivity : BaseActivity(), WifiDirectHelper.Listener {
             val safeName = fileName.removeSuffix(".enc").replace('/', '_').replace('\\', '_')
             val destFile = resolveDestFile(safeName)
 
-            val currentJob = coroutineContext[Job]
+            val currentJob: Job? = coroutineContext[Job]
             FileClient.downloadAsync(
                     baseAddress = address,
                     fileName = fileName,
