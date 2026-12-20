@@ -528,14 +528,7 @@ class SendActivity : BaseActivity(), WifiDirectHelper.Listener {
         super.onDestroy()
     }
 
-    private fun showWifiHintIfNeeded()
-        when (WifiSecurity.assess(this)) {
-            WifiSecurity.Risk.PUBLIC_LIKE ->
-                Toast.makeText(this, R.string.wifi_sec_public, Toast.LENGTH_LONG).show()
-            WifiSecurity.Risk.HOTSPOT ->
-                Toast.makeText(this, R.string.wifi_sec_hotspot, Toast.LENGTH_SHORT).show()
-            else -> {}
-        } {
+    private fun showWifiHintIfNeeded() {
         if (Prefs.isWifiHintShown(this)) return
         android.app.AlertDialog.Builder(this)
             .setTitle(R.string.wifi_hint_title)
