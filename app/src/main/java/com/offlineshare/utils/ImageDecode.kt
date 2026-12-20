@@ -6,8 +6,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import java.io.File
 import java.io.FileOutputStream
+import java.io.InputStream
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * Memory-safe image decode with inSampleSize to avoid OOM on large photos.
@@ -55,6 +55,45 @@ object ImageDecode {
             BitmapFactory.decodeFile(file.absolutePath, opts)
         } catch (t: Throwable) {
             null
+        }
+    }
+
+    /**
+     * Decode a bitmap from an InputStream with a max side cap.
+     * Used by FilePreviewActivity and RemotePcActivity.
+     */
+    fun decodeStream(input: InputStream, maxSide: Int = 1920): Bitmap? {
+        return try {
+            // Buffer the stream once because we need to read it twice
+            // (first for bounds, second for actual decode).
+            val bytes = input.readBytes()
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            val w = bounds.outWidth
+            val h = bounds.outHeight
+            if (w <= 0 || h <= 0) return null
+            val sample = sampleSize(w, h, maxSide)
+            val opts = BitmapFactory.Options().apply {
+                inSampleSize = sample
+                inPreferredConfig = Bitmap.Config.RGB_565
+                inJustDecodeBounds = false
+            }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+        } catch (t: Throwable) {
+            null
+        }
+    }
+
+    /**
+     * Max side length for full-screen image decoding based on the device display.
+     * Used by FilePreviewActivity and RemotePcActivity.
+     */
+    fun screenMaxSide(context: Context): Int {
+        return try {
+            val dm = context.resources.displayMetrics
+            max(dm.widthPixels, dm.heightPixels).coerceAtLeast(1024)
+        } catch (_: Throwable) {
+            1920
         }
     }
 
