@@ -58,7 +58,7 @@ object AvatarHelper {
         if (!path.isNullOrBlank()) {
             val f = File(path)
             if (f.exists()) {
-                ImageDecode.decodeFile(path, size * 2)?.let { src ->
+                ImageDecode.decodeFile(f, size * 2)?.let { src ->
                     return toCircle(Bitmap.createScaledBitmap(src, size, size, true))
                 }
             }
