@@ -45,23 +45,29 @@ jobs:
           sed -i '1s/^\xEF\xBB\xBF//' gradlew || true
 
       - name: Prepare signing
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
           mkdir -p app/keystore
-          if [ -n "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" | base64 -d > app/keystore/naghl-release.jks
-            cat > signing.properties << PROP
-storeFile=app/keystore/naghl-release.jks
-storePassword=${{ secrets.SIGNING_STORE_PASSWORD }}
-keyAlias=${{ secrets.SIGNING_KEY_ALIAS }}
-keyPassword=${{ secrets.SIGNING_KEY_PASSWORD }}
-PROP
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > app/keystore/naghl-release.jks
+            {
+              echo "storeFile=app/keystore/naghl-release.jks"
+              echo "storePassword=$STORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > signing.properties
             echo "Using GitHub Secrets keystore"
           else
             test -f app/keystore/naghl-release.jks
             test -f signing.properties
             echo "Using repository keystore"
           fi
-          keytool -list -keystore app/keystore/naghl-release.jks -storepass "$(grep '^storePassword=' signing.properties | cut -d= -f2-)" | head -6
+          keytool -list -keystore app/keystore/naghl-release.jks \
+            -storepass "$(grep '^storePassword=' signing.properties | cut -d= -f2-)" | head -6
 
       - name: Validate strings.xml (no dups / bare &)
         run: |
