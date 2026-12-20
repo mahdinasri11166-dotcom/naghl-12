@@ -215,11 +215,8 @@ class FileServer(
                         val since = path.substringAfter("since=", "0").substringBefore('&').toLongOrNull() ?: 0L
                         val full = path.contains("full=1")
                         val list = if (full) ChatHub.snapshot() else ChatHub.since(since)
-                        val lines = list.joinToString("
-") { msg ->
-                            val safe = msg.text.replace("|", "/").replace("
-", " ").replace("
-", " ")
+                        val lines = list.joinToString("\n") { msg ->
+                            val safe = msg.text.replace("|", "/").replace("\n", " ").replace("\r", " ")
                             val fn = msg.fileName.replace("|", "_")
                             val ed = if (msg.edited) "1" else "0"
                             "${msg.id}|${msg.timeMs}|${msg.from}|${msg.kind}|${fn}|${ed}|${msg.status}|${safe}"
