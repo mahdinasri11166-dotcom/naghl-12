@@ -1,0 +1,119 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [ published ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Accept Android licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: |
+          chmod +x gradlew
+          sed -i 's/\r$//' gradlew || true
+          # strip BOM if any
+          sed -i '1s/^\xEF\xBB\xBF//' gradlew || true
+
+      - name: Prepare signing
+        run: |
+          mkdir -p app/keystore
+          if [ -n "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" | base64 -d > app/keystore/naghl-release.jks
+            cat > signing.properties << PROP
+storeFile=app/keystore/naghl-release.jks
+storePassword=${{ secrets.SIGNING_STORE_PASSWORD }}
+keyAlias=${{ secrets.SIGNING_KEY_ALIAS }}
+keyPassword=${{ secrets.SIGNING_KEY_PASSWORD }}
+PROP
+            echo "Using GitHub Secrets keystore"
+          else
+            test -f app/keystore/naghl-release.jks
+            test -f signing.properties
+            echo "Using repository keystore"
+          fi
+          keytool -list -keystore app/keystore/naghl-release.jks -storepass "$(grep '^storePassword=' signing.properties | cut -d= -f2-)" | head -6
+
+      - name: Validate strings.xml (no dups / bare &)
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import re, sys
+          err=0
+          for folder in ["values","values-en","values-ar"]:
+              p=Path(f"app/src/main/res/{folder}/strings.xml")
+              t=p.read_text(encoding="utf-8")
+              names=re.findall(r'name="([^"]+)"', t)
+              dups=[k for k,v in Counter(names).items() if v>1]
+              if dups:
+                  print("DUP", folder, dups); err=1
+              for i,line in enumerate(t.splitlines(),1):
+                  if re.search(r'&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', line):
+                      print(f"AMP {folder}:{i}: {line.strip()[:80]}"); err=1
+          sys.exit(err)
+          PY
+
+      - name: Build Full Debug APK
+        env:
+          GRADLE_OPTS: "-Xmx4096m -Dorg.gradle.daemon=false -Dkotlin.compiler.execution.strategy=in-process"
+        run: ./gradlew :app:assembleFullDebug --stacktrace --no-daemon
+
+      - name: Build Full Release (signed)
+        continue-on-error: true
+        env:
+          GRADLE_OPTS: "-Xmx4096m -Dorg.gradle.daemon=false"
+        run: ./gradlew :app:assembleFullRelease --stacktrace --no-daemon
+
+      - name: List APK outputs
+        if: always()
+        run: |
+          find app/build/outputs -type f -name "*.apk" -print 2>/dev/null || true
+          ls -laR app/build/outputs/apk/ 2>/dev/null || true
+
+      - name: Upload Full Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NaghlNow-full-debug-apk
+          path: |
+            app/build/outputs/apk/full/debug/*.apk
+            app/build/outputs/apk/**/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Full Release Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NaghlNow-full-release-signed-apk
+          path: app/build/outputs/apk/full/release/*.apk
+          if-no-files-found: ignore
+          retention-days: 30
